@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshu AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(160deg,#eef4ff,#f3efff 55%,#e8f6ff)}
+#welcome{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#2f6bff 0%,#1a2a8f 45%,#12082e 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;z-index:10}
+.ai-logo{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#2563eb 45%,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:60px;color:#fff;box-shadow:0 0 60px rgba(56,189,248,.8),0 0 120px rgba(124,58,237,.6);border:2px solid rgba(255,255,255,.5)}
+#welcome h1{font-size:38px;margin:24px 0 8px;line-height:1.3}
+#welcome p{font-size:18px;color:#c7d2fe;margin:0}
+#start{background:linear-gradient(135deg,#2f7bff,#7c3aed);color:#fff;border:0;padding:16px 46px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:32px;box-shadow:0 8px 24px rgba(37,99,235,.5)}
+.box{width:100%;height:100dvh;display:flex;flex-direction:column}
+.head{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 8px rgba(0,0,0,.08)}
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2196f3,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff}
+.green-dot{position:absolute;right:1px;bottom:2px;width:14px;height:14px;background:#22c55e;border:2px solid #fff;border-radius:50%}
+.head h2{margin:0;font-size:26px;color:#111}
+.head p{margin:2px 0 0;font-size:16px;color:#555}
+.head p b{color:#22c55e}
+.head .right{margin-left:auto;font-size:25px;color:#111;letter-spacing:12px}
+.laptop-only{display:none}
+.today{text-align:center;margin:10px auto 0;background:#eef0f6;color:#555;width:fit-content;padding:4px 14px;border-radius:20px;font-size:13px}
+#chat{flex:1;overflow-y:auto;padding:18px 14px}
+.line{display:flex;gap:9px;margin:8px 0 2px;align-items:flex-start}
+.line.user-line{justify-content:flex-end}
+.small-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2196f3,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;flex-shrink:0;margin-top:2px}
+.h-avatar{display:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#5b4bdb);color:#fff;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0}
+.msg{padding:14px 16px;border-radius:20px;width:fit-content;max-width:76%;line-height:1.55;font-size:17px;word-break:break-word}
+.bot{background:#fff;color:#111;border-bottom-left-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.user{background:linear-gradient(135deg,#2f6bff,#2456e6);color:#fff;border-bottom-right-radius:6px}
+.icons{margin-top:12px;color:#888;font-size:17px;letter-spacing:14px}
+.time{font-size:13px;color:#888;margin:3px 6px 12px}
+.time.user-time{text-align:right}
+.time span{color:#2f6bff;font-weight:bold}
+.bottom{background:#fff;padding:10px 12px 6px;box-shadow:0 -1px 8px rgba(0,0,0,.06);position:relative}
+.chips{display:none;gap:10px;padding:8px 4px;flex-wrap:wrap}
+.chips button{background:#fff;border:1px solid #e3e6f0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.row{display:flex;gap:9px;align-items:center}
+.input-wrap{flex:1;min-width:0;display:flex;align-items:center;border:1px solid #ddd;border-radius:30px;padding:0 14px;background:#fff}
+input{flex:1;min-width:0;border:0;outline:none;padding:15px 2px;font-size:16px;background:transparent}
+.clip{font-size:20px;color:#333}
+#mic{background:#22c55e;width:54px;height:54px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+#sunraha{display:none;position:absolute;left:12px;bottom:96px;background:#222;color:#fff;padding:9px 14px;border-radius:10px;font-size:15px;z-index:5}
+#sendbtn{background:linear-gradient(135deg,#2f7bff,#1663ff);color:#fff;border:0;padding:15px 18px;border-radius:14px;cursor:pointer;font-size:16px;font-weight:bold;flex-shrink:0}
+.footer{text-align:center;font-size:12px;color:#777;padding:8px 4px 4px}
+a{color:#1663ff;font-weight:bold}
+@media(min-width:769px){
+.laptop-only{display:inline}
+.mobile-only{display:none}
+.chips.laptop-only{display:flex}
+.today.laptop-only{display:block}
+.h-avatar{display:flex}
+#chat{padding:18px 12%}
+.bottom{padding:10px 12% 6px;background:transparent;box-shadow:none}
+.row{background:#fff;border-radius:40px;padding:8px;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.input-wrap{border:0}
+.msg{max-width:62%}
+}
+</style>
+</head>
+<body>
+
+<div id="welcome">
+  <div class="ai-logo">✨</div>
+  <h1>Himanshu Kumar AI Assistant<br>हिमांशु कुमार के AI असिस्टेंट में आपका स्वागत है!</h1>
+  <p>Welcome to Himanshu Kumar AI Assistant</p>
+  <button id="start" onclick="shuru()">▶️ Shuru Karo</button>
+</div>
+
+<div class="box">
+  <div class="head">
+    <div class="avatar-wrap"><div class="avatar">✨</div><div class="green-dot"></div></div>
+    <div><h2>Himanshu Kumar</h2><p><b>●</b> AI Assistant<span class="laptop-only"> &nbsp;•&nbsp; <b>●</b> Online </span></p></div>
+  </div>
+  <div class="today laptop-only">Today</div>
+  <div id="chat"></div>
+  <div class="bottom">
+    <div id="sunraha">सुन रहा हूँ... 🎙️</div>
+    <div class="chips laptop-only">
+      <button onclick="chip(this)"> Himanshu kumar all details</button>
+      <button onclick="chip(this)"> Book details</button>
+      <button onclick="chip(this)">hk tool</button>
+      <button onclick="chip(this)"> Himanshu kumar email sand</button>
+    </div>
+    <div class="row">
+      <div class="input-wrap">
+        <input id="inp" placeholder="Message..." onkeypress="if(event.key=='Enter')send()">
+      </div>
+    <button id="mic" onclick="sunna()"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5-3c0 3-2.54 5.1-5 5.1S7 14 7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-2z"/></svg></button>
+      <button id="sendbtn" onclick="send()">SEND ➤</button>
+    </div>
+    <div class="footer">Himanshu AI Assistant can make mistakes. Check important info.</div>
+  </div>
+</div>
+
+<script>
+const info=[
+{k:["hk tools","hk tool","एचके टूल्स","एच के टूल्स","एचके टूल","टूल्स","tools"],a:"HK Tools Himanshu Kumar ne banaya hai. Ye unki khud ki website hai. Iska link screen pe diya hai, click karke kholo.",s:"एच के टूल्स हिमांशु कुमार ने बनाया है। ये उनकी खुद की वेबसाइट है। इसका लिंक स्क्रीन पे दिया है, क्लिक करके खोलो।",h:'HK Tools <b>Himanshu Kumar</b> ne banaya hai. Ye unki khud ki website hai. Iska link screen pe diya hai, click karke kholo.<br><a href="https://hk-tools.vercel.app/" target="_blank">https://hk-tools.vercel.app/</a>'},
+{k:["contact form","कांटेक्ट फॉर्म","कॉन्टैक्ट फॉर्म","form","फॉर्म","registration","hk singh form"],a:"Haan, contact form hai. Ye HK Singh Publication ke liye Himanshu Kumar ne Muzaffarpur se banaya hai. Iska link screen pe diya hai, click karke kholo.",s:"हाँ, कांटेक्ट फॉर्म है। ये एच के सिंह पब्लिकेशन के लिए हिमांशु कुमार ने मुज़फ़्फ़रपुर से बनाया है। इसका लिंक स्क्रीन पे दिया है, क्लिक करके खोलो।",h:'Haan, contact form hai. Ye <b>HK Singh Publication</b> ke liye <b>Himanshu Kumar</b> ne Muzaffarpur se banaya hai. Iska link screen pe diya hai, click karke kholo.<br><a href="https://hk-singh-from.vercel.app/" target="_blank">https://hk-singh-from.vercel.app/</a>'},
+{k:["book","kitab","किताब","बुक","publish","पब्लिश"],a:"Ek book first semester BCA ki hai, dusri book Frontend Developer ki hai. Ye Himanshu Kumar ke HK Singh Publication ki hai. Himanshu book publish kar chuke hai, Himanshu ki book bhi hai.",s:"एक बुक फर्स्ट सेमेस्टर बी सी ए की है, दूसरी बुक फ्रंटएंड डेवलपर की है। ये हिमांशु कुमार के एच के सिंह पब्लिकेशन की है। हिमांशु बुक पब्लिश कर चुके है, हिमांशु की बुक भी है।"},
+{k:["skill","स्किल","aata hai","आता है"],a:"Himanshu Kumar ki skill hai: HTML, CSS, JavaScript, MongoDB and GitHub.",s:"हिमांशु कुमार की स्किल है: एच टी एम एल, सी एस एस, जावास्क्रिप्ट, मोंगो डी बी एंड गिटहब।",h:'Himanshu Kumar ki skill hai:<br><b>HTML, CSS, JavaScript, MongoDB and GitHub</b>'},
+{k:["linkedin","लिंकडीन","लिंक्डइन"],a:"Ye LinkedIn Himanshu Kumar ka hai. Ye unki LinkedIn profile hai. Iska link screen pe diya hai, click karke kholo.",s:"ये लिंकडीन हिमांशु कुमार का है। ये उनकी लिंकडीन प्रोफाइल है। इसका लिंक स्क्रीन पे दिया है, क्लिक करके खोलो।",h:'Ye LinkedIn <b>Himanshu Kumar</b> ka hai. Ye unki LinkedIn profile hai. Iska link screen pe diya hai, click karke kholo.<br><a href="https://linkedin.com/in/himanshu-kumar-2b8418355" target="_blank">https://linkedin.com/in/himanshu-kumar-2b8418355</a>'},
+{k:["github","गिटहब","गिट हब"],a:"Ye GitHub Himanshu Kumar ka hai. Ye unki GitHub profile hai. Iska link screen pe diya hai, click karke kholo.",s:"ये गिटहब हिमांशु कुमार का है। ये उनकी गिटहब प्रोफाइल है। इसका लिंक स्क्रीन पे दिया है, क्लिक करके खोलो।",h:'Ye GitHub <b>Himanshu Kumar</b> ka hai. Ye unki GitHub profile hai. Iska link screen pe diya hai, click karke kholo.<br><a href="https://github.com/himanshu-bits88" target="_blank">https://github.com/himanshu-bits88</a>'},
+{k:["email","mail","gmail","ईमेल","मेल"],a:"Ye email ID Himanshu Kumar ki hai. Unki email ID screen pe di hai.",s:"ये ईमेल आई डी हिमांशु कुमार की है। उनकी ईमेल आई डी स्क्रीन पे दी है।",h:'Ye email ID <b>Himanshu Kumar</b> ki hai. Unki email ID screen pe di hai.<br><a href="mailto:hk955539@gmail.com">hk955539@gmail.com</a>'},
+{k:["contact","sampark","संपर्क","कांटेक्ट","कॉन्टैक्ट"],a:"Himanshu Kumar se sampark karne ke liye unki email ID, LinkedIn aur GitHub hai. Saare link screen pe diye hai.",s:"हिमांशु कुमार से संपर्क करने के लिए उनकी ईमेल आई डी, लिंकडीन और गिटहब है। सारे लिंक स्क्रीन पे दिये है।",h:'Himanshu Kumar se sampark karne ke liye unki email ID, LinkedIn aur GitHub hai. Saare link screen pe diye hai.<br>📧 <a href="mailto:hk955539@gmail.com">hk955539@gmail.com</a><br>💼 <a href="https://linkedin.com/in/himanshu-kumar-2b8418355" target="_blank">LinkedIn</a><br>💻 <a href="https://github.com/himanshu-bits88" target="_blank">GitHub</a>'},
+{k:["publication","पब्लिकेशन","founder","फाउंडर","hk singh","एचके सिंह","एच के सिंह"],a:"HK Singh Publication Himanshu Kumar ka hai. Himanshu Kumar iske Founder hai. Wo Muzaffarpur, Bihar se hai aur book publish kar chuke hai.",s:"एच के सिंह पब्लिकेशन हिमांशु कुमार का है। हिमांशु कुमार इसके फाउंडर है। वो मुज़फ़्फ़रपुर, बिहार से है और बुक पब्लिश कर चुके है।"},
+{k:["website","वेबसाइट","site","साइट"],a:"Himanshu Kumar website banate hai. Unhone HK Tools aur HK Singh Publication ka contact form banaya hai. Dono ke link screen pe diye hai.",s:"हिमांशु कुमार वेबसाइट बनाते है। उन्होंने एच के टूल्स और एच के सिंह पब्लिकेशन का कांटेक्ट फॉर्म बनाया है। दोनों के लिंक स्क्रीन पे दिये है।",h:'Himanshu Kumar website banate hai. Unhone <b>HK Tools</b> aur <b>HK Singh Publication</b> ka contact form banaya hai. Dono ke link screen pe diye hai.<br><a href="https://hk-tools.vercel.app/" target="_blank">https://hk-tools.vercel.app/</a><br><a href="https://hk-singh-from.vercel.app/" target="_blank">https://hk-singh-from.vercel.app/</a>'},
+{k:["ai assistant aap ho","ai assistant ho","एआई असिस्टेंट आप हो","एआई असिस्टेंट हो","assistant aap ho","तुम कौन हो","tum kaun ho"],a:"Haan, main Himanshu Kumar ka AI Assistant hu.",s:"हाँ, मैं हिमांशु कुमार का ए आई असिस्टेंट हूँ।"},
+{k:["himanshu","हिमांशु","kya karta","क्या करता","kaun","कौन","naam","नाम","name","muzaffarpur","मुज़फ़्फ़रपुर","मुजफ्फरपुर","bca","बीसीए","student","frontend","फ्रंटएंड","developer","डेवलपर","kaam","काम"],a:"Himanshu Kumar Frontend Developer hai. Wo HK Singh Publication ke Founder hai. Unki skill hai HTML, CSS, JavaScript, MongoDB and GitHub. Wo website banate hai, form banate hai aur book publish kar chuke hai. Wo Muzaffarpur, Bihar se hai.",s:"हिमांशु कुमार फ्रंटएंड डेवलपर है। वो एच के सिंह पब्लिकेशन के फाउंडर है। उनकी स्किल है एच टी एम एल, सी एस एस, जावास्क्रिप्ट, मोंगो डी बी एंड गिटहब। वो वेबसाइट बनाते है, फॉर्म बनाते है और बुक पब्लिश कर चुके है। वो मुज़फ़्फ़रपुर, बिहार से है।"},
+{k:["hello","hi","namaste","नमस्ते","हैलो","aap kon hai",],a:"Main Himanshu AI Assistant hu. Himanshu Kumar ke baare me kuch bhi pucho.",s:"मैं हिमांशु ए आई असिस्टेंट हूँ। हिमांशु कुमार के बारे में कुछ भी पूछो।"},
+{k:["मेरे लिए क्या","mere liye kya","क्या कर सकते","kya kar sakte","क्या करेंगे","kya karenge"],a:"Himanshu Kumar aapke liye website bana sakte hai aur publish bhi kar sakte hai. Aapko Google Search me bhi la sakte hai. Aapki book bhi publish kar denge. Aap unko bolo.",s:"हिमांशु कुमार आपके लिए वेबसाइट बना सकते हैं और पब्लिश भी कर सकते हैं। आपको गूगल सर्च में भी ला सकते हैं। आपकी बुक भी पब्लिश कर देंगे। आप उनको बोलो।"}
+];
+const himanshuWala=info[14];
+
+function bolo(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=1.0;u.pitch=1.0;let voices=speechSynthesis.getVoices();for(let i=0;i<voices.length;i++){if(voices[i].lang=="hi-IN"){u.voice=voices[i];break;}}speechSynthesis.speak(u);}
+speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
+function shuru(){document.getElementById("welcome").style.display="none";add("Namaste! Main Himanshu AI Assistant hu. Mic dabaye rakho aur bolo, ya likh ke pucho.","bot");bolo("नमस्ते! मैं हिमांशु ए आई असिस्टेंट हूँ। माइक दबाये रखो और बोलो, या लिख के पूछो।");}
+function samay(){let d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap;}
+function chip(b){document.getElementById("inp").value=b.innerText.replace(/^[^\w]+/,"").trim();send();}
+
+function add(text,cls,html){
+  let chat=document.getElementById("chat");
+  let line=document.createElement("div");line.className="line"+(cls=="user"?" user-line":"");
+  if(cls=="bot"){let a=document.createElement("div");a.className="small-avatar";a.innerText="✨";line.appendChild(a);}
+  let d=document.createElement("div");d.className="msg "+cls;
+  if(html){d.innerHTML=html;}else{d.innerText=text;}
+  line.appendChild(d);
+  if(cls=="user"){let h=document.createElement("div");h.className="h-avatar";h.innerText="H";line.appendChild(h);}
+  chat.appendChild(line);
+  let t=document.createElement("div");t.className="time"+(cls=="user"?" user-time":"");
+  t.style.marginLeft=cls=="bot"?"61px":"6px";
+  t.innerHTML=samay()+(cls=="user"?' <span>✓✓</span>':"");
+  chat.appendChild(t);chat.scrollTop=99999;
+}
+
+function send(){
+  let v=document.getElementById("inp").value.trim();if(!v)return;
+  add(v,"user");document.getElementById("inp").value="";
+  let q=v.toLowerCase(),ans=himanshuWala.a,bolna=himanshuWala.s,html=null;
+  for(let i=0;i<info.length;i++){let mila=false;for(let j=0;j<info[i].k.length;j++){if(q.includes(info[i].k[j])){mila=true;break;}}if(mila){ans=info[i].a;bolna=info[i].s;html=info[i].h||null;break;}}
+  setTimeout(function(){add(ans,"bot",html);bolo(bolna);},200);
+}
+
+const micPhoto=document.getElementById("mic").innerHTML;
+let rec=null, sunaHua="", chalRaha=false;
+function sunna(){
+  if(chalRaha){ if(rec){rec.stop();} return; }
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert("Mic ke liye Chrome browser use karo");return;}
+  sunaHua="";
+  rec=new SR();rec.lang="hi-IN";rec.interimResults=true;rec.continuous=true;
+  rec.onstart=function(){
+    chalRaha=true;
+    document.getElementById("mic").innerHTML='<span style="width:20px;height:20px;background:red;border-radius:50%;display:block"></span>';
+    document.getElementById("sunraha").style.display="block";
+  };
+  rec.onresult=function(e){
+    sunaHua="";
+    for(let i=0;i<e.results.length;i++){sunaHua+=e.results[i][0].transcript;}
+    document.getElementById("inp").value=sunaHua;
+  };
+  rec.onerror=function(e){chalRaha=false;bandPhoto();alert("Mic galti: "+e.error);};
+  rec.onend=function(){
+    chalRaha=false;bandPhoto();
+    if(sunaHua.trim()){send();}
+  };
+  rec.start();
+}
+function bandPhoto(){document.getElementById("mic").innerHTML=micPhoto;document.getElementById("sunraha").style.display="none";}
+function band(){bandPhoto();if(rec){rec.stop();}}
+</script>
+</body>
+</html>
