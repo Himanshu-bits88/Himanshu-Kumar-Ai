@@ -117,11 +117,12 @@ const info=[
 ];
 const himanshuWala=info[11];
 
-function bolo(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=1.0;u.pitch=1.0;let voices=speechSynthesis.getVoices();for(let i=0;i<voices.length;i++){if(voices[i].lang=="hi-IN"){u.voice=voices[i];break;}}speechSynthesis.speak(u);}
-speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
+Let awazein=[];
+function awazLoad(){awazein=speechSynthesis.getVoices();}
+awazLoad();
+speechSynthesis.onvoiceschanged=awazLoad;
+function bolo(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=1.0;u.pitch=0.7;if(awazein.length==0){awazLoad();}let chuni=null;for(let i=0;i<awazein.length;i++){let n=awazein[i].name.toLowerCase();if(awazein[i].lang.includes("hi")&&(n.includes("male")||n.includes("ravi")||n.includes("hemant")||n.includes("madhur"))){chuni=awazein[i];break;}}if(!chuni){for(let i=0;i<awazein.length;i++){if(awazein[i].lang.includes("hi")){chuni=awazein[i];break;}}}if(chuni){u.voice=chuni;}speechSynthesis.speak(u);}
 function shuru(){document.getElementById("welcome").style.display="none";add("Namaste! Main Himanshu AI Assistant hu. Mic dabaye rakho aur bolo, ya likh ke pucho.","bot");bolo("नमस्ते! मैं हिमांशु ए आई असिस्टेंट हूँ। माइक दबाये रखो और बोलो, या लिख के पूछो।");}
-function samay(){let d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap;}
-function chip(b){document.getElementById("inp").value=b.innerText.replace(/^[^\w]+/,"").trim();send();}
 
 function add(text,cls,html){
   let chat=document.getElementById("chat");
