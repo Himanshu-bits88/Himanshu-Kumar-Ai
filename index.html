@@ -5,6 +5,12 @@
   <meta name="google-site-verification" content="KENW1ZdJTJPn_kEPg7HeZrc3rpJ9sHj-ef4dXRn-vfA"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Himanshu AI Assistant</title>
+  <script src="https://cdn.responsivevoice.org/sdk/latest/responsivevoice.js"></script>
+<script>
+responsiveVoice.init({
+    "apiKey": "66Fw7t78"
+});
+</script>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -117,7 +123,23 @@ const info=[
 ];
 const himanshuWala=info[11];
 
-function bolo(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=1.0;u.pitch=0.7;let voices=speechSynthesis.getVoices();for(let i=0;i<voices.length;i++){if(voices[i].lang=="hi-IN"){u.voice=voices[i];break;}}speechSynthesis.speak(u);}
+function bolo(text) {
+  if (typeof responsiveVoice !== "undefined") {
+    responsiveVoice.cancel();
+    responsiveVoice.speak(text, "Hindi Male", {
+      pitch: 1,
+      rate: 1,
+      volume: 1
+    });
+  } else {
+    window.speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance(text);
+    u.lang = "hi-IN";
+    u.pitch = 0.4;
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+}
 speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
 function shuru(){document.getElementById("welcome").style.display="none";add("Namaste! Main Himanshu AI Assistant hu. Mic dabaye rakho aur bolo, ya likh ke pucho.","bot");bolo("नमस्ते! मैं हिमांशु ए आई असिस्टेंट हूँ। माइक दबाये रखो और बोलो, या लिख के पूछो।");}
 function samay(){let d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap;}
