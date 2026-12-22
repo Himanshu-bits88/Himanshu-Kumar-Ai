@@ -91,7 +91,7 @@ a{color:#1663ff;font-weight:bold}
       <button onclick="chip(this)"> Himanshu kumar all details</button>
       <button onclick="chip(this)"> Book details</button>
       <button onclick="chip(this)">hk tool</button>
-      <button onclick="chip(this)"> Himanshu kumar email sand</button>
+      <button onclick="chip(this)"> Himanshu kumar email send</button>
     </div>
     <div class="row">
       <div class="input-wrap">
@@ -141,7 +141,7 @@ function bolo(text) {
   }
 }
 speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
-function shuru(){document.getElementById("welcome").style.display="none";add("Namaste! Main Himanshu AI Assistant hu. Mic dabaye rakho aur bolo, ya likh ke pucho.","bot");bolo("नमस्ते! मैं हिमांशु ए आई असिस्टेंट हूँ। माइक दबाये रखो और बोलो, या लिख के पूछो।");}
+function shuru(){document.getElementById("welcome").style.display="none";add("Namaste! Main Himanshu AI Assistant hu. Mic dabaye rakho aur bolo, ya likh ke pucho Himanshu Kumar Ke bara mein.","bot");bolo("नमस्ते! मैं हिमांशु ए आई असिस्टेंट हूँ। माइक दबाये रखो और बोलो, या लिख के पूछो हिमांशु कुमार के बारे में।");}
 function samay(){let d=new Date(),h=d.getHours(),m=d.getMinutes(),ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap;}
 function chip(b){document.getElementById("inp").value=b.innerText.replace(/^[^\w]+/,"").trim();send();}
 
